@@ -2056,6 +2056,10 @@ html:not(.theme-light) .rm-svg .rm-base{stroke:rgba(168,204,104,.35)}
 @media(max-width:640px){.cert-preview-badge{top:14px!important;right:-54px!important;padding:4px 50px!important;font-size:10.5px!important}}
 
 html:not(.theme-light) .step-num{background:#2D3234!important;color:#A8CC68!important;box-shadow:inset 0 0 0 1.5px rgba(168,204,104,.75),0 0 0 4px var(--white)!important}
+
+.kp-group-h{scroll-margin-top:16px}
+@keyframes dlFlash{0%{background:rgba(168,204,104,.22)}100%{background:transparent}}
+.kp-group.dl-flash{animation:dlFlash 1.8s ease-out;border-radius:14px}
 </style>
 </head>
 <body>
@@ -3071,7 +3075,7 @@ function deepLinkTarget(){
   let h=''; try{ h=decodeURIComponent((location.hash||'').slice(1)).toLowerCase().trim(); }catch(e){ return null; }
   if(!h) return null;
   if(LINK_VIEWS[h]) return {view:LINK_VIEWS[h]};
-  let m=h.match(/^modul-?(\d+)$/); if(m&&MODULES.some(x=>x.id===+m[1])) return {module:+m[1]};
+  let m=h.match(/^modul-?(\d+)(?:-(\d+))?$/); if(m&&MODULES.some(x=>x.id===+m[1])) return {module:+m[1],section:m[2]?+m[2]:0};
   m=h.match(/^wissen-(.+)$/); if(m){ const i=KB_ARTICLES.findIndex(a=>!a.off&&linkSlug(a.title)===m[1]); if(i>=0) return {kb:i}; }
   m=h.match(/^anleitung-(.+)$/); if(m){ const i=BEST_PRACTICES.findIndex(b=>linkSlug(b.title)===m[1]); if(i>=0) return {bp:i}; }
   return null;
@@ -3081,11 +3085,17 @@ function applyDeepLink(){
   try{
     document.querySelectorAll('.tour-layer').forEach(e=>e.remove());
     if(t.view) showView(t.view);
-    else if(t.module) openModule(t.module);
+    else if(t.module){ openModule(t.module); if(t.section) setTimeout(()=>scrollToSection(t.section),350); }
     else if(t.kb!=null){ showView('kb'); openArticle(t.kb); }
     else if(t.bp!=null){ showView('best'); openBP(t.bp); }
   }catch(e){ return false; }
   return true;
+}
+function scrollToSection(n){
+  const hs=[...document.querySelectorAll('.view.active .kp-group-h')];
+  const h=hs.find(x=>{ const k=x.querySelector('.kp-num'); return k&&+k.textContent===n; }); if(!h) return;
+  h.scrollIntoView({behavior:'smooth',block:'start'});
+  const g=h.closest('.kp-group'); if(g){ g.classList.remove('dl-flash'); void g.offsetWidth; g.classList.add('dl-flash'); }
 }
 window.addEventListener('hashchange',applyDeepLink);
 function resetProgress(){

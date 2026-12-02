@@ -14,24 +14,69 @@ Jeder Link öffnet die Plattform direkt an der passenden Stelle. Es sind keine z
 | Zertifikate | https://schulung.orkan-system.de/#zertifikat |
 | 5S-Übung & Kostenrechner | https://schulung.orkan-system.de/#5s |
 
-## Lernmodule
+## Lernmodule und ihre Abschnitte
 
-| Modul | Link |
+Jedes Modul hat einen eigenen Link; zusätzlich springt `#modul-<Nr>-<Abschnitt>` direkt zum jeweiligen Abschnitt im Modul.
+
+| Modul / Abschnitt | Link |
 | --- | --- |
-| 1. Grundlagen der OrKan Cloud | https://schulung.orkan-system.de/#modul-1 |
-| 2. Artikel- und Lagerplatzverwaltung | https://schulung.orkan-system.de/#modul-2 |
-| 3. Artikelimport und Lieferantenanbindung | https://schulung.orkan-system.de/#modul-3 |
-| 4. Zwei-Etiketten-System | https://schulung.orkan-system.de/#modul-4 |
-| 5. Bestellvorschlag (Artikel bestellen) | https://schulung.orkan-system.de/#modul-5 |
-| 6. Wareneingang | https://schulung.orkan-system.de/#modul-6 |
-| 7. Maschinenverwaltung | https://schulung.orkan-system.de/#modul-7 |
-| 8. Schlüsselverwaltung | https://schulung.orkan-system.de/#modul-8 |
-| 9. Projekte und Baustellen | https://schulung.orkan-system.de/#modul-9 |
-| 10. Bestandsführung | https://schulung.orkan-system.de/#modul-10 |
-| 11. Inventur | https://schulung.orkan-system.de/#modul-11 |
-| 12. Preise pflegen und abfragen | https://schulung.orkan-system.de/#modul-12 |
-| 13. Kommission / Retoure | https://schulung.orkan-system.de/#modul-13 |
-| 14. Digitale Warenannahme | https://schulung.orkan-system.de/#modul-14 |
+| **Modul 1: Grundlagen der OrKan Cloud** | https://schulung.orkan-system.de/#modul-1 |
+| **Modul 2: Artikel- und Lagerplatzverwaltung** | https://schulung.orkan-system.de/#modul-2 |
+| ↳ 1. Die Artikelübersicht | https://schulung.orkan-system.de/#modul-2-1 |
+| ↳ 2. Artikel anlegen | https://schulung.orkan-system.de/#modul-2-2 |
+| ↳ 3. Bestand und Einheiten in der Artikelkarte festlegen | https://schulung.orkan-system.de/#modul-2-3 |
+| ↳ 4. Bilder und Dokumente | https://schulung.orkan-system.de/#modul-2-4 |
+| ↳ 5. Lagerplätze verwalten | https://schulung.orkan-system.de/#modul-2-5 |
+| **Modul 3: Artikelimport und Lieferantenanbindung** | https://schulung.orkan-system.de/#modul-3 |
+| ↳ 1. Artikel per Excel importieren | https://schulung.orkan-system.de/#modul-3-1 |
+| ↳ 2. Lieferanten anbinden | https://schulung.orkan-system.de/#modul-3-2 |
+| **Modul 4: Zwei-Etiketten-System** | https://schulung.orkan-system.de/#modul-4 |
+| ↳ 1. Etiketten-Templates gestalten | https://schulung.orkan-system.de/#modul-4-1 |
+| ↳ 2. Etiketten drucken | https://schulung.orkan-system.de/#modul-4-2 |
+| ↳ 3. Das Zwei-Etiketten-System | https://schulung.orkan-system.de/#modul-4-3 |
+| **Modul 5: Bestellvorschlag (Artikel bestellen)** | https://schulung.orkan-system.de/#modul-5 |
+| ↳ 1. Artikel erfassen | https://schulung.orkan-system.de/#modul-5-1 |
+| ↳ 2. Bestellungen erstellen | https://schulung.orkan-system.de/#modul-5-2 |
+| ↳ 3. Bestellung auslösen | https://schulung.orkan-system.de/#modul-5-3 |
+| **Modul 6: Wareneingang** | https://schulung.orkan-system.de/#modul-6 |
+| ↳ 1. Wareneingang bestätigen | https://schulung.orkan-system.de/#modul-6-1 |
+| **Modul 7: Maschinenverwaltung** | https://schulung.orkan-system.de/#modul-7 |
+| ↳ 1. Grundlagen Maschinenverwaltung | https://schulung.orkan-system.de/#modul-7-1 |
+| ↳ 2. Maschinen anlegen | https://schulung.orkan-system.de/#modul-7-2 |
+| ↳ 3. Maschinen buchen | https://schulung.orkan-system.de/#modul-7-3 |
+| ↳ 4. Service, Wartung und Reservierungen | https://schulung.orkan-system.de/#modul-7-4 |
+| ↳ 5. Wo ist was? | https://schulung.orkan-system.de/#modul-7-5 |
+| **Modul 8: Schlüsselverwaltung** | https://schulung.orkan-system.de/#modul-8 |
+| ↳ 1. Das Sicherheits-Etikett | https://schulung.orkan-system.de/#modul-8-1 |
+| ↳ 2. Schlüssel anlegen | https://schulung.orkan-system.de/#modul-8-2 |
+| ↳ 3. Ausgeben und zurücknehmen | https://schulung.orkan-system.de/#modul-8-3 |
+| **Modul 9: Projekte und Baustellen** | https://schulung.orkan-system.de/#modul-9 |
+| ↳ 1. Warum Entnahmen dokumentieren? | https://schulung.orkan-system.de/#modul-9-1 |
+| ↳ 2. Projekte anlegen | https://schulung.orkan-system.de/#modul-9-2 |
+| ↳ 3. Material per OrKan-App auf ein Projekt buchen | https://schulung.orkan-system.de/#modul-9-3 |
+| ↳ 4. Gebrauchsgüter per OrKan-App auf ein Projekt buchen | https://schulung.orkan-system.de/#modul-9-4 |
+| ↳ 5. Projekt abschließen | https://schulung.orkan-system.de/#modul-9-5 |
+| ↳ 6. Ergänzung: Branchensoftware | https://schulung.orkan-system.de/#modul-9-6 |
+| **Modul 10: Bestandsführung** | https://schulung.orkan-system.de/#modul-10 |
+| ↳ 1. Was ist die Bestandsführung? | https://schulung.orkan-system.de/#modul-10-1 |
+| ↳ 2. Lagerbestand im Überblick | https://schulung.orkan-system.de/#modul-10-2 |
+| ↳ 3. Bestand im Zusammenspiel | https://schulung.orkan-system.de/#modul-10-3 |
+| **Modul 11: Inventur** | https://schulung.orkan-system.de/#modul-11 |
+| ↳ 1. Zwei Wege zur Inventur | https://schulung.orkan-system.de/#modul-11-1 |
+| ↳ 2. Inventur mit der OrKan App | https://schulung.orkan-system.de/#modul-11-2 |
+| ↳ 3. Warenwert ermitteln | https://schulung.orkan-system.de/#modul-11-3 |
+| **Modul 12: Preise pflegen und abfragen** | https://schulung.orkan-system.de/#modul-12 |
+| ↳ 1. Preise pflegen | https://schulung.orkan-system.de/#modul-12-1 |
+| ↳ 2. Preise abfragen | https://schulung.orkan-system.de/#modul-12-2 |
+| ↳ 3. Preise bei mehreren Händlern anfragen und vergleichen | https://schulung.orkan-system.de/#modul-12-3 |
+| **Modul 13: Kommission / Retoure** | https://schulung.orkan-system.de/#modul-13 |
+| ↳ 1. Wofür die Etiketten? | https://schulung.orkan-system.de/#modul-13-1 |
+| ↳ 2. Etiketten drucken | https://schulung.orkan-system.de/#modul-13-2 |
+| ↳ 3. Hochwertige Kommissionsreste | https://schulung.orkan-system.de/#modul-13-3 |
+| **Modul 14: Digitale Warenannahme** | https://schulung.orkan-system.de/#modul-14 |
+| ↳ 1. Was ist die digitale Warenannahme? | https://schulung.orkan-system.de/#modul-14-1 |
+| ↳ 2. Drei Arten von Bestellungen | https://schulung.orkan-system.de/#modul-14-2 |
+| ↳ 3. Lieferung annehmen | https://schulung.orkan-system.de/#modul-14-3 |
 
 ## Wissensdatenbank-Artikel
 
