@@ -3061,7 +3061,33 @@ function bootApp(){
   window.addEventListener('pagehide', saveState);
   document.addEventListener('visibilitychange', __visibilitySave);
   __autosaveInterval = setInterval(saveState, 3000);
+  setTimeout(applyDeepLink,0);
 }
+
+/* ===== Direktlinks (z. B. aus der OrKan Cloud): schulung.orkan-system.de/#modul-4 ===== */
+function linkSlug(t){ return String(t).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/&/g,' und ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
+const LINK_VIEWS={'dashboard':'dashboard','start':'dashboard','lernpfad':'roadmap','lernmodule':'modules','module':'modules','wissensdatenbank':'kb','wissen':'kb','best-practices':'best','anleitungen':'best','zertifikat':'cert','zertifikate':'cert','5s':'fives'};
+function deepLinkTarget(){
+  let h=''; try{ h=decodeURIComponent((location.hash||'').slice(1)).toLowerCase().trim(); }catch(e){ return null; }
+  if(!h) return null;
+  if(LINK_VIEWS[h]) return {view:LINK_VIEWS[h]};
+  let m=h.match(/^modul-?(\d+)$/); if(m&&MODULES.some(x=>x.id===+m[1])) return {module:+m[1]};
+  m=h.match(/^wissen-(.+)$/); if(m){ const i=KB_ARTICLES.findIndex(a=>!a.off&&linkSlug(a.title)===m[1]); if(i>=0) return {kb:i}; }
+  m=h.match(/^anleitung-(.+)$/); if(m){ const i=BEST_PRACTICES.findIndex(b=>linkSlug(b.title)===m[1]); if(i>=0) return {bp:i}; }
+  return null;
+}
+function applyDeepLink(){
+  const t=deepLinkTarget(); if(!t) return false;
+  try{
+    document.querySelectorAll('.tour-layer').forEach(e=>e.remove());
+    if(t.view) showView(t.view);
+    else if(t.module) openModule(t.module);
+    else if(t.kb!=null){ showView('kb'); openArticle(t.kb); }
+    else if(t.bp!=null){ showView('best'); openBP(t.bp); }
+  }catch(e){ return false; }
+  return true;
+}
+window.addEventListener('hashchange',applyDeepLink);
 function resetProgress(){
   document.getElementById('profileMenu').classList.remove('open');
   document.getElementById('resetConfirmModal').classList.add('open');
@@ -4777,8 +4803,8 @@ function renderTour(){
 }
 (function(){
   const orig=window.startApp;
-  if(typeof orig==='function') window.startApp=function(){ orig.apply(this,arguments); setTimeout(startTour,700); };
-  if(window.__firstVisit) setTimeout(startTour,700);
+  if(typeof orig==='function') window.startApp=function(){ orig.apply(this,arguments); if(!deepLinkTarget()) setTimeout(startTour,700); };
+  if(window.__firstVisit && !deepLinkTarget()) setTimeout(startTour,700);
 })();
 </script>
 
