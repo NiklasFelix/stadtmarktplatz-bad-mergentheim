@@ -2060,6 +2060,12 @@ html:not(.theme-light) .step-num{background:#2D3234!important;color:#A8CC68!impo
 .kp-group-h{scroll-margin-top:16px}
 @keyframes dlFlash{0%{background:rgba(168,204,104,.22)}100%{background:transparent}}
 .kp-group.dl-flash{animation:dlFlash 1.8s ease-out;border-radius:14px}
+
+.link-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--white);color:var(--ink);font:600 12.5px Barlow,Arial,sans-serif;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.link-btn:hover{border-color:#A8CC68;color:#5F7A33}
+.kb-title-row .link-btn{margin-left:8px}
+.module-detail-header .link-btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#E3E8EB;margin-top:4px}
+.module-detail-header .link-btn:hover{color:#BCD98A;border-color:#A8CC68}
 </style>
 </head>
 <body>
@@ -3097,6 +3103,25 @@ function scrollToSection(n){
   h.scrollIntoView({behavior:'smooth',block:'start'});
   const g=h.closest('.kp-group'); if(g){ g.classList.remove('dl-flash'); void g.offsetWidth; g.classList.add('dl-flash'); }
 }
+
+/* Adresszeile mitführen: Der aktuelle Bereich steht immer als Link in der Adresszeile und kann kopiert werden */
+const VIEW_HASH={dashboard:'dashboard',roadmap:'lernpfad',modules:'lernmodule',kb:'wissensdatenbank',best:'best-practices',cert:'zertifikat',fives:'5s'};
+function setHash(h){ try{ if(h&&decodeURIComponent(location.hash.slice(1))!==h) history.replaceState(null,'','#'+h); }catch(e){} }
+function pageLink(h){ let base=''; try{ base=location.href.split('#')[0]; }catch(e){} return base+'#'+h; }
+function copyPageLink(h,btn){
+  const url=pageLink(h); const done=()=>{ showToast('Link kopiert: '+url); };
+  try{ navigator.clipboard.writeText(url).then(done,()=>showToast('Link: '+url)); }catch(e){ showToast('Link: '+url); }
+}
+function linkBtn(h){ return `<button type="button" class="link-btn" title="Link zu dieser Seite kopieren" onclick="event.stopPropagation();copyPageLink('${h}',this)"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>Link kopieren</button>`; }
+(function(){
+  const _sv=showView; showView=function(n){ const r=_sv.apply(this,arguments); if(VIEW_HASH[n]) setHash(VIEW_HASH[n]); return r; };
+  const _om=openModule; openModule=function(id){ const r=_om.apply(this,arguments); setHash('modul-'+id);
+    try{ const t=document.querySelector('#view-modules .md-title-col'); if(t&&!t.querySelector('.link-btn')) t.insertAdjacentHTML('beforeend','<div>'+linkBtn('modul-'+id)+'</div>'); }catch(e){} return r; };
+  const _oa=openArticle; openArticle=function(i){ const r=_oa.apply(this,arguments); const h='wissen-'+linkSlug(KB_ARTICLES[i].title); setHash(h);
+    try{ const row=document.querySelector('#view-kb .kb-title-row'); if(row&&!row.querySelector('.link-btn')) row.insertAdjacentHTML('beforeend',linkBtn(h)); }catch(e){} return r; };
+  const _ob=openBP; openBP=function(i){ const r=_ob.apply(this,arguments); const h='anleitung-'+linkSlug(BEST_PRACTICES[i].title); setHash(h);
+    try{ const row=document.querySelector('#view-best .kb-title-row'); if(row&&!row.querySelector('.link-btn')) row.insertAdjacentHTML('beforeend',linkBtn(h)); }catch(e){} return r; };
+})();
 window.addEventListener('hashchange',applyDeepLink);
 function resetProgress(){
   document.getElementById('profileMenu').classList.remove('open');
